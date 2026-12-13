@@ -45,6 +45,9 @@ export type DatePickerProps<
   startMonth?: Date
   /** Latest selectable date (inclusive). */
   endMonth?: Date
+  /** Month the calendar opens on when no date is selected. Defaults to today.
+   *  This is a view hint only — it never sets the field value. */
+  defaultMonth?: Date
   /** Matchers forwarded to the calendar to disable specific days. */
   disabledDates?: Matcher | Matcher[]
   /** Classes for the control wrapper, so a form can size or stretch it. */
@@ -142,6 +145,7 @@ export const DatePicker = <
   placeholder = "Pick a date",
   startMonth,
   endMonth,
+  defaultMonth,
   disabledDates,
   className,
   captionLayout = "dropdown",
@@ -230,7 +234,7 @@ export const DatePicker = <
       endMonth={endMonth}
       disabled={disabledDates}
       selected={selected}
-      defaultMonth={selected ?? startMonth ?? new Date()}
+      defaultMonth={selected ?? defaultMonth ?? new Date()}
       onSelect={(date) => {
         field.onChange(date ? toValue(date) : undefined)
         setOpen(false)
@@ -301,7 +305,6 @@ export const DatePicker = <
               variant="outline"
               disabled={disabled}
               aria-invalid={invalid || undefined}
-              aria-required={required || undefined}
               aria-describedby={invalid ? errorId : undefined}
               aria-label={
                 selected

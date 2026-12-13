@@ -283,12 +283,22 @@
         {
           "path": "registry/items/generic-form/hooks/get-dirty-payload.ts",
           "type": "registry:ui",
-          "target": "@ui/edust-kit/hooks/get-dirty-payload.ts"
+          "target": "@ui/edust-kit/generic-form/hooks/get-dirty-payload.ts"
         },
         {
           "path": "registry/items/generic-form/hooks/zod-field-helpers.ts",
           "type": "registry:ui",
-          "target": "@ui/edust-kit/hooks/zod-field-helpers.ts"
+          "target": "@ui/edust-kit/generic-form/hooks/zod-field-helpers.ts"
+        },
+        {
+          "path": "registry/items/generic-form/hooks/use-entity-form.ts",
+          "type": "registry:ui",
+          "target": "@ui/edust-kit/generic-form/hooks/use-entity-form.ts"
+        },
+        {
+          "path": "registry/items/generic-form/form-footer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/edust-kit/generic-form/form-footer.tsx"
         },
         {
           "path": "registry/items/hooks/use-debounced-callback.ts",

@@ -13,7 +13,8 @@ import { Controller, FieldValues, Path, useFormContext } from "react-hook-form"
 type TextFieldProps<TValues extends FieldValues> = {
   name: Path<TValues>
   label?: string
-  type?: "text" | "email" | "number" | "password" | "tel" | "url"
+  type?:
+    "text" | "email" | "number" | "password" | "tel" | "url" | "datetime-local"
   placeholder?: string
   description?: string
   required?: boolean

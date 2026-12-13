@@ -137,20 +137,20 @@ For `type="number"`, values are coerced to a number (or `null` when empty)
 before being written to the form, so `onChange` payloads stay in sync with
 zod+API shapes. Use `onValueChange` for custom coercion.
 
-| Prop            | Type                                                            | Default  | Description                                         |
-| --------------- | --------------------------------------------------------------- | -------- | --------------------------------------------------- |
-| `name`          | `Path<TValues>`                                                 | —        | Field name (must exist in the schema).              |
-| `label`         | `string`                                                        | —        | Label text; hidden when empty.                      |
-| `type`          | `"text" \| "email" \| "number" \| "password" \| "tel" \| "url"` | `"text"` | Input type.                                         |
-| `placeholder`   | `string`                                                        | —        | Input placeholder.                                  |
-| `required`      | `boolean`                                                       | `false`  | Renders the red `*` marker.                         |
-| `disabled`      | `boolean`                                                       | `false`  | Disables the input.                                 |
-| `className`     | `string`                                                        | —        | Classes for the field wrapper.                      |
-| `inputClass`    | `string`                                                        | —        | Classes for the input.                              |
-| `min` / `max`   | `number \| string`                                              | —        | Min/max bounds (numbers).                           |
-| `step`          | `number \| string`                                              | —        | Step for number inputs.                             |
-| `autoComplete`  | `string`                                                        | —        | Browser autofill hint.                              |
-| `onValueChange` | `(value: string \| number \| null) => void`                     | —        | Custom value transform; bypasses built-in coercion. |
+| Prop            | Type                                                                                | Default  | Description                                         |
+| --------------- | ----------------------------------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `name`          | `Path<TValues>`                                                                     | —        | Field name (must exist in the schema).              |
+| `label`         | `string`                                                                            | —        | Label text; hidden when empty.                      |
+| `type`          | `"text" \| "email" \| "number" \| "password" \| "tel" \| "url" \| "datetime-local"` | `"text"` | Input type.                                         |
+| `placeholder`   | `string`                                                                            | —        | Input placeholder.                                  |
+| `required`      | `boolean`                                                                           | `false`  | Renders the red `*` marker.                         |
+| `disabled`      | `boolean`                                                                           | `false`  | Disables the input.                                 |
+| `className`     | `string`                                                                            | —        | Classes for the field wrapper.                      |
+| `inputClass`    | `string`                                                                            | —        | Classes for the input.                              |
+| `min` / `max`   | `number \| string`                                                                  | —        | Min/max bounds (numbers).                           |
+| `step`          | `number \| string`                                                                  | —        | Step for number inputs.                             |
+| `autoComplete`  | `string`                                                                            | —        | Browser autofill hint.                              |
+| `onValueChange` | `(value: string \| number \| null) => void`                                         | —        | Custom value transform; bypasses built-in coercion. |
 
 ## TextAreaField
 
@@ -907,6 +907,7 @@ export function BookingForm() {
 | `placeholder`   | `string`                                                         | `"Pick a date"` | Empty-state text on the trigger.                                       |
 | `startMonth`    | `Date`                                                           | —               | Earliest selectable month (inclusive). Also bounds the dropdown range. |
 | `endMonth`      | `Date`                                                           | —               | Latest selectable month (inclusive). Also bounds the dropdown range.   |
+| `defaultMonth`  | `Date`                                                           | today           | Month the calendar opens on when no date is selected. View hint only.  |
 | `disabledDates` | `Matcher \| Matcher[]` (react-day-picker)                        | —               | Disables specific days.                                                |
 | `className`     | `string`                                                         | —               | Classes for the control wrapper.                                       |
 | `captionLayout` | `"label" \| "dropdown" \| "dropdown-months" \| "dropdown-years"` | `"dropdown"`    | Calendar caption layout.                                               |
